@@ -142,7 +142,8 @@ def parallel_do_DAR(args):
 def find_indices(search_strings,tmp_cols):
     indices = []
     for search_string in search_strings:
-        search_indices = np.where(np.char.find(tmp_cols, search_string) >= 0)[0]
+        #jbw december 2026
+        search_indices = np.where(np.char.find(np.array(tmp_cols,dtype=str), search_string) >= 0)[0]
         indices.extend(search_indices)
     return np.unique(indices)
 
