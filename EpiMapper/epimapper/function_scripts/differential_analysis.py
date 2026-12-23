@@ -450,7 +450,8 @@ def combine_windows(diff_dir, out_combined_files):
     for in_f in bed_files:
   
         tmp_df=pd.read_table(in_f,sep = "\t",header=None,compression='gzip').replace('.',0)
-        tmp_df.columns=['chrs','pos_start','pos_end','signal']
+        #jbw dec 2026
+		tmp_df.columns=['chrs','pos_start','pos_end','signal_'+str(loop)]
         tmp_df['id']=tmp_df['chrs'].astype(str)+':'+tmp_df['pos_start'].astype(str)+ ':'+tmp_df['pos_end'].astype(str)
         #jbw dec 2026
 		all_tmp_df.append(tmp_df[['id','signal_'+str(loop)]].copy())    
