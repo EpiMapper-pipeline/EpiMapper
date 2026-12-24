@@ -202,12 +202,12 @@ def plot_pca4samples(head_file,data_file, normal_group_str,tumor_group_str,out_f
   out_idx=np.concatenate((np.array([3]),sat_idx,vat_idx))
   out_df.columns=file_head_df.columns[out_idx]
   #jbw dec 2026
-  out_df=out_df.set_index('id')
+  #out_df=out_df.set_index('id')
   #
   
   #remove the whole row with 0 elements
   print(out_df)
-  out_df2=out_df[out_df.sum(axis=1)!=0].copy()
+  out_df2=out_df[out_df.sum(axis=1, numeric_only=True)!=0].copy()
   out_data=out_df2.iloc[:,1:].to_numpy()
 
   #prepare for PCA analysis
